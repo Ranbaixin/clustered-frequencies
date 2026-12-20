@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Clustered.mean_rate",
+    "Clustered.mean_divergence",
+    "Clustered.coefficient_square_sum",
+    "Clustered.frequency_order",
+    "Clustered.packet_convergence",
+    "Clustered.log_local_count",
+    "Clustered.cutoff_support",
+    "Clustered.exponential_cutoff",
+    "Clustered.bounded_perturbation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

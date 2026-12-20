@@ -1,0 +1,93 @@
+version: "v0.4"
+project:
+  name: "Square-summable amplitudes and divergent mean squares for clustered frequencies"
+  description: "An explicit continuous real cosine expansion has distinct positive frequencies with logarithmic local counts, square-summable coefficients and uniform approximation on [−T,T] by its frequency cutoff at exp(T). Yet for all sufficiently large T the mean square on [0,T] is at least T^(1/16)/128. Every bounded continuous approximant leaves a residual whose mean square tends to positive infinity."
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CA", "math.NT"]
+  msc2020: ["42A75", "42A38", "11M26"]
+sources:
+  - title: "A logarithmic mean-square criterion for the squarefree counting error"
+    type: "paper"
+    location: "https://github.com/Ranbaixin/squarefree-mean-square/blob/5fb2a0d268d612d82be72c56f15b7ddbf38e6c06/PAPER.md"
+    authors: ["Ranbaixin"]
+    relationship: "adapts"
+    note: "Section 6, example for general clustered frequencies. This Lean variant changes the centres, spacing and projection window. The source manuscript credits OpenAI Codex."
+  - title: "Prime Number Error Terms"
+    type: "paper"
+    location: "https://arxiv.org/abs/2505.11295"
+    authors: ["Nathan Ng"]
+    relationship: "background"
+    note: "Theorem 1.17 uses the weighted power estimate (1.23). The example concerns the weaker condition of coefficient square summability."
+  - title: "Limiting distributions of the classical error terms of prime number theory"
+    type: "paper"
+    location: "https://arxiv.org/abs/1306.1657"
+    authors: ["Amir Akbary", "Nathan Ng", "Majid Shahabi"]
+    relationship: "background"
+    note: "Corollary 1.3 gives sufficient conditions for Besicovitch almost periodicity."
+related_formalizations:
+  - id: "PALOMAR-2026-12-20-000039"
+    location: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000039&version=1"
+    relationship: "other"
+    note: "A separate theorem on the squarefree counting error in the same manuscript. The current construction uses an explicit cosine series and imports only Mathlib."
+  - id: "https://github.com/Ranbaixin/palomar-squarefree-fourier/tree/8bf6fcc0541789b9af4687de9ac409f3d0e832cd"
+    relationship: "other"
+    note: "The distribution and support results of Section 5 concern the arithmetic signal. The general example in Section 6 has different statements and proofs."
+status:
+  scope: "A variant of the general-frequency example in Section 6 through the divergence of the mean square and the failure of bounded approximation. Laplace poles, an augmented global frequency count and limiting distributions are outside the claims."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["Classical.choice", "Quot.sound", "propext"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.35.0 with pinned Mathlib in an offline sandbox."
+      prompting_notes: "An agent adapted Section 6 of the project manuscript, designed and proved the real-variable version in Lean, and prepared the documentation."
+fidelity:
+  divergences: "For j starting at one, this version uses centres exp(j²)+4j⁴, packet spacing j^(−12) and a projection band at T^(1/8), with a proved eventual lower bound T^(1/16)/128. The source uses a different band and rate. The cutoff estimate here holds on [−T,T]. The formal results concern the cosine coefficients directly."
+review:
+  status: "self-assessed"
+  notes: "No human peer review is claimed."
+alignment:
+  namespace: Clustered
+  statements:
+    - source: "Section 6, quantitative lower bound with the modified projection band"
+      lean: Clustered.mean_rate
+      module: Solution
+      status: proved
+    - source: "Section 6, divergence of the mean square"
+      lean: Clustered.mean_divergence
+      module: Solution
+      status: proved
+    - source: "Section 6, coefficient square sum"
+      lean: Clustered.coefficient_square_sum
+      module: Solution
+      status: proved
+    - source: "Section 6, distinct and separated frequency packets"
+      lean: Clustered.frequency_order
+      module: Solution
+      status: proved
+    - source: "Section 6, convergence of the packet series and continuity"
+      lean: Clustered.packet_convergence
+      module: Solution
+      status: proved
+    - source: "Section 6, logarithmic local frequency count"
+      lean: Clustered.log_local_count
+      module: Solution
+      status: proved
+    - source: "Section 6, finite range for the exponential cutoff"
+      lean: Clustered.cutoff_support
+      module: Solution
+      status: proved
+    - source: "Section 6, uniform moving cutoff estimate"
+      lean: Clustered.exponential_cutoff
+      module: Solution
+      status: proved
+    - source: "Section 6, stability of mean-square divergence under bounded continuous perturbations"
+      lean: Clustered.bounded_perturbation
+      module: Solution
+      status: proved
