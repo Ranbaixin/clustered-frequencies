@@ -72,3 +72,21 @@ The scope here is a general cosine expansion. The proof does not concern the ari
 Use Lean 4.35.0 and the locked Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run `lake exe cache get`, then `lake build Challenge Solution`. The nine holes in the challenge state the targets for comparison. The solution is self-contained over Mathlib. See [comparator.json](comparator.json) and [formalization.yaml](formalization.yaml).
 
 Ranbaixin maintains the project. OpenAI Codex (GPT-6) developed this variant, wrote the Lean proofs and prepared this exposition. The earlier project manuscript credits OpenAI Codex for the mathematical work. This repository is licensed under [Apache-2.0](LICENSE).
+
+## Reproducing the registered version
+
+[Palomar PALOMAR-2026-12-20-000126, v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000126&version=1) records the declarations in the
+[comparison configuration](https://github.com/Ranbaixin/clustered-frequencies/blob/6c9be8ae712313baf8051fceb6103fc7256066ce/comparator.json).
+Use [this source tree](https://github.com/Ranbaixin/clustered-frequencies/tree/6c9be8ae712313baf8051fceb6103fc7256066ce) with its pinned toolchain and dependencies.
+The [mechanical report](https://data.palomar-registry.org/evidence/PALOMAR-2026-12-20-000126-v1/d34bc610ee2e417e32820656579b21848ff4f26c43591187c21d369791864b96/mechanical-report.json) applies to this commit.
+
+```sh
+git clone https://github.com/Ranbaixin/clustered-frequencies.git
+cd clustered-frequencies
+git checkout --detach 6c9be8ae712313baf8051fceb6103fc7256066ce
+lake build Challenge Solution
+```
+
+The build checks the local modules. See the report for the separate statement
+comparison and kernel checks. [Citation metadata](CITATION.cff) refers to the
+formalization at the pinned commit.
